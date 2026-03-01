@@ -1,26 +1,572 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ========== ShineUP Design System v2.0 — BOLD Edition ========== */
+/* Default = DARK (deep navy). Use .theme-light for trust/pricing sections. */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
+  /* DEFAULT = DARK MODE (Web3-inspired) */
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --radius: 0.75rem;
+
+    --background: 213 55% 11%;
+    --foreground: 210 33% 96%;
+    --card: 215 28% 17%;
+    --card-foreground: 210 33% 96%;
+    --popover: 215 28% 17%;
+    --popover-foreground: 210 33% 96%;
+    --primary: 174 63% 47%;
+    --primary-foreground: 213 55% 11%;
+    --secondary: 213 45% 14%;
+    --secondary-foreground: 210 33% 96%;
+    --accent: 72 100% 50%;
+    --accent-foreground: 213 55% 11%;
+    --muted: 213 45% 14%;
+    --muted-foreground: 210 20% 60%;
+    --destructive: 0 100% 65%;
+    --destructive-foreground: 210 33% 96%;
+    --border: 213 30% 25%;
+    --input: 213 30% 25%;
+    --ring: 174 63% 47%;
+
+    --shineup-navy: 213 55% 11%;
+    --shineup-teal: 174 63% 47%;
+    --shineup-lime: 72 100% 50%;
+    --shineup-slate: 210 20% 60%;
+    --shineup-card: 215 28% 17%;
+
+    /* Over video: texto y superficies para legibilidad sobre fondo dinámico */
+    --hero-overlay-text: 0 0% 100%;
+    --hero-overlay-text-muted: 0 0% 100%;
+    --hero-overlay-text-muted-opacity: 0.9;
+    --hero-glass-bg: 213 55% 11%;
+    --hero-glass-bg-opacity: 0.75;
+    --hero-glass-border: 0 0% 100%;
+    --hero-glass-border-opacity: 0.2;
+  }
+
+  /* LIGHT SECTIONS (trust, pricing, FAQ) */
+  .theme-light {
+    --background: 0 0% 100%;
+    --foreground: 213 55% 11%;
+    --card: 210 33% 98%;
+    --card-foreground: 213 55% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 55% 11%;
+    --primary: 174 63% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 55% 11%;
+    --secondary-foreground: 210 33% 96%;
+    --accent: 72 100% 50%;
+    --accent-foreground: 213 55% 11%;
+    --muted: 210 33% 96%;
+    --muted-foreground: 210 20% 45%;
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+  }
+  html,
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ========== LAYOUT ========== */
+
+.shineup-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 1024px) {
+  .shineup-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.shineup-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+@media (min-width: 1024px) {
+  .shineup-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+.shineup-section-lg {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+@media (min-width: 1024px) {
+  .shineup-section-lg {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+}
+
+/* ========== SECTION BACKGROUNDS v2 ========== */
+
+.section-navy {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+
+.footer-deep {
+  background-color: hsl(213 55% 5%);
+  color: hsl(var(--foreground));
+}
+
+/* Final CTA — teal gradient burst */
+.section-cta-gradient {
+  background: linear-gradient(135deg, hsl(174 63% 47% / 0.95) 0%, hsl(174 63% 42%) 100%);
+  color: hsl(213 55% 11%);
+}
+
+/* ========== GLOW EFFECTS v2 ========== */
+
+.glow-teal {
+  box-shadow: 0 0 40px rgba(46, 196, 182, 0.15), 0 0 80px rgba(46, 196, 182, 0.05);
+}
+
+.glow-lime {
+  box-shadow: 0 0 40px rgba(191, 255, 0, 0.15), 0 0 80px rgba(191, 255, 0, 0.05);
+}
+
+.glow-ambient {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46, 196, 182, 0.15), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(46, 196, 182, 0.2); }
+  50% { box-shadow: 0 0 40px rgba(46, 196, 182, 0.4); }
+}
+
+.animate-glow {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ========== FLOATING ELEMENTS ========== */
+
+.float-card {
+  transform: rotate(-3deg);
+  transition: transform 0.5s ease-out;
+}
+.float-card:hover {
+  transform: rotate(0);
+}
+
+.float-card-right {
+  transform: rotate(3deg);
+  transition: transform 0.5s ease-out;
+}
+.float-card-right:hover {
+  transform: rotate(0);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ========== CARDS v2 — Elevated, glassy on dark ========== */
+
+.card-shineup {
+  background-color: hsl(var(--card));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.card-shineup:hover {
+  border-color: rgba(46, 196, 182, 0.3);
+  box-shadow: 0 0 30px rgba(46, 196, 182, 0.1), 0 10px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
+.card-shineup-content {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .card-shineup-content {
+    padding: 1.5rem;
+  }
+}
+
+.card-shineup-light {
+  background-color: white;
+  border: 1px solid hsl(210 25% 92%);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+.card-shineup-light:hover {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  transform: translateY(-4px);
+}
+
+/* Panel for booking widget (dark context) */
+.glass-panel {
+  background-color: hsl(215 28% 17% / 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 0 30px rgba(46, 196, 182, 0.1), 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.theme-light .glass-panel {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+/* ========== BUTTONS v2 — Glowing ========== */
+
+.btn-primary {
+  background-color: hsl(174 63% 47%);
+  color: hsl(213 55% 11%);
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(46, 196, 182, 0.3);
+  transition: all 0.3s;
+}
+.btn-primary:hover {
+  background-color: hsl(174 63% 52%);
+  box-shadow: 0 0 30px rgba(46, 196, 182, 0.5);
+}
+.btn-primary:active {
+  background-color: hsl(174 63% 42%);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background-color: hsl(72 100% 50%);
+  color: hsl(213 55% 11%);
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(191, 255, 0, 0.3);
+  transition: all 0.3s;
+}
+.btn-accent:hover {
+  box-shadow: 0 0 30px rgba(191, 255, 0, 0.5);
+}
+
+.btn-outline {
+  border: 2px solid hsl(174 63% 47%);
+  color: hsl(174 63% 47%);
+  background-color: transparent;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+}
+.btn-outline:hover {
+  background-color: hsl(174 63% 47%);
+  color: hsl(213 55% 11%);
+}
+
+.btn-ghost {
+  color: hsl(210 33% 96%);
+  background-color: transparent;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+}
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.theme-light .btn-ghost {
+  color: hsl(213 55% 11%);
+}
+.theme-light .btn-ghost:hover {
+  background-color: hsl(210 33% 96% / 0.5);
+}
+
+.btn-shineup {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 20px rgba(46, 196, 182, 0.3);
+  transition: all 0.3s;
+}
+.btn-shineup:hover {
+  background-color: hsl(174 63% 52%);
+  box-shadow: 0 0 30px rgba(46, 196, 182, 0.5);
+}
+
+.btn-shineup-outline {
+  background-color: transparent;
+  color: hsl(var(--primary));
+  border: 2px solid hsl(var(--primary));
+  font-weight: 700;
+  border-radius: 0.75rem;
+  padding: 1rem 2rem;
+}
+.btn-shineup-outline:hover {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* ========== PILLS v2 ========== */
+
+.pill-teal {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: hsl(174 63% 47% / 0.15);
+  color: hsl(174 63% 52%);
+  border: 1px solid hsl(174 63% 47% / 0.25);
+}
+
+.pill-lime {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: hsl(72 100% 50%);
+  color: hsl(213 55% 11%);
+}
+
+.pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: hsl(210 20% 60%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pill-shineup {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: hsl(174 63% 47% / 0.15);
+  color: hsl(174 63% 52%);
+  border: 1px solid hsl(174 63% 47% / 0.25);
+}
+
+/* ========== GLASS (AR Hero — over video) ========== */
+
+.glass-card {
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.pill-glass {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-glass {
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+.btn-glass:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== HERO OVER VIDEO — contraste sobre vídeo brillante ========== */
+/* Fondos glass oscuros (navy) para que texto blanco siempre sea legible */
+
+.hero-glass-card {
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: hsl(var(--hero-glass-bg) / var(--hero-glass-bg-opacity));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid hsl(var(--hero-glass-border) / var(--hero-glass-border-opacity));
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+}
+
+.hero-pill-glass {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: hsl(var(--hero-glass-bg) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: hsl(var(--hero-overlay-text));
+  border: 1px solid hsl(var(--hero-glass-border) / 0.25);
+}
+
+.hero-btn-glass {
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  background-color: hsl(var(--hero-glass-bg) / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: hsl(var(--hero-overlay-text));
+  border: 1px solid hsl(var(--hero-glass-border) / 0.3);
+  transition: all 0.3s;
+}
+.hero-btn-glass:hover {
+  background-color: hsl(var(--hero-glass-bg) / 0.8);
+  color: hsl(var(--hero-overlay-text));
+}
+
+/* Navbar sobre hero: texto blanco con sombra para legibilidad sobre vídeo */
+.hero-nav-text {
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 0, 0, 0.3);
+}
+.hero-nav-text:hover {
+  color: white;
+}
+
+/* Sombra para texto del hero sobre vídeo */
+.drop-shadow-hero {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== INPUTS ========== */
+
+.input-shineup {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--input));
+  background-color: hsl(var(--card));
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: hsl(var(--foreground));
+  transition: all 0.2s;
+}
+.input-shineup::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+.input-shineup:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--ring));
+  border-color: transparent;
+}
+
+.label-shineup {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  margin-bottom: 0.375rem;
 }

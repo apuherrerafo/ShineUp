@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShineUP
 
-## Getting Started
+Sitio web de servicios de limpieza en Columbus, OH (Next.js 16, React 19, Tailwind v4, shadcn/ui, Carbon para el header).
 
-First, run the development server:
+## Arrancar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Uso |
+|--------|-----|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm run visual-capture` | Capturas de la homepage (requiere `npm run dev` y Playwright) |
 
-## Learn More
+## Auditoría del repo
 
-To learn more about Next.js, take a look at the following resources:
+Para que **Claude (u otro auditor)** revise el proyecto y genere un informe o prompt de corrección:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Lee **[AUDIT_BRIEF.md](./AUDIT_BRIEF.md)** — describe el stack, la estructura, los problemas conocidos (p. ej. layout a 1024px) y las tareas sugeridas para el auditor.
+2. Ejecuta la app, revisa sobre todo el viewport a **1024px** y el uso de **Carbon** en el layout.
+3. Genera un informe y/o un **prompt listo para Cursor** para corregir layout y UI.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estructura principal
 
-## Deploy on Vercel
+- **Layout**: `src/app/layout.tsx` (Carbon + globals, Navbar, main, Footer).
+- **Estilos globales**: `src/app/globals.css` (variables, utilidades, overrides Carbon).
+- **Home**: `src/app/page.tsx` y secciones en `src/components/sections/`.
+- **Navbar**: `src/components/layout/Navbar.tsx` (Carbon). **Footer**: Tailwind en `src/components/layout/Footer.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design system y reglas: `agents/design-system.md`, `.cursorrules`.

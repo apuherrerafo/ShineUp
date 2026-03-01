@@ -1,0 +1,185 @@
+# ShineUP — Base Rules (Design System + Responsive)
+
+Apply to all UI and layout work. For specialized tasks (booking, SEO, content, etc.), load the matching agent from /agents/*.md.
+
+## Brand (current tokens in globals.css)
+- Primary: Deep Blue oklch(0.318 0.138 264.5) #1A3B8A — CTAs, section backgrounds (e.g. Why ShineUP, footer).
+- Secondary: Teal oklch(0.758 0.078 180.2) #2EC3B0 — logo accent, secondary buttons.
+- No gold, no yellow. Use semantic classes: bg-primary, text-secondary, etc.
+
+## Stack
+- Next.js App Router, React 19, TypeScript, Tailwind v4, shadcn/ui (New York), Plus Jakarta Sans, Lucide icons.
+
+## Responsive (mandatory)
+- Mobile first: design at 420px, then lg: for 1024px. Only add md: if layout breaks between them.
+- Container: mx-auto max-w-7xl px-4 lg:px-8.
+- Sections: py-12 lg:py-20.
+- Typography: H1 text-3xl lg:text-5xl, H2 text-2xl lg:text-4xl, H3 text-xl lg:text-2xl.
+- Buttons: w-full lg:w-auto. Grids: grid-cols-1 lg:grid-cols-2 (or 3/4 as needed).
+
+## Components
+- Use shadcn/ui from src/components/ui. Custom: .btn-shineup, .btn-shineup-outline, .card-shineup, .section-navy, .section-teal-wash.
+- Images: next/image with sizes and alt. No raw img.
+
+## Anti-patterns
+- No hardcoded colors; no heavy gradients or shadow-lg; no fixed px widths for layout; no sm: as primary breakpoint (use lg:).
+
+# ============================================
+# SHINEUP VISUAL QA AUDITOR — MANDATORY RULES
+# ============================================
+# These rules apply to EVERY component you create or modify.
+# After writing any component, you MUST run through this checklist
+# internally and fix any issues BEFORE presenting the code.
+
+## TEXT OVERFLOW PREVENTION (CRITICAL)
+
+Rule T1: Every container with text MUST handle overflow.
+- Buttons: text-nowrap OR truncate with min-width
+- Badges/Pills: whitespace-nowrap px-3 py-1 minimum, text MUST fit
+- Cards: text should wrap naturally, never overflow the card
+- Headings: use responsive sizes (text-2xl lg:text-4xl) so they
+  fit on mobile. If a heading could be long, add break-words.
+
+Rule T2: If text is dynamic or could vary in length:
+- ADD overflow-hidden text-ellipsis WHERE APPROPRIATE
+- OR ensure the container grows with the content (w-auto, not fixed w-[X])
+- NEVER use a fixed width on a text container unless you add truncate
+
+Rule T3: Test every text element mentally at these lengths:
+- Short: "Clean" (5 chars)
+- Medium: "Deep Cleaning" (13 chars)
+- Long: "Post-Construction Cleaning" (26 chars)
+- Extra: "Airbnb Turnover Cleaning in Short North" (40 chars)
+If ANY of these would break the layout, fix it NOW.
+
+Rule T4: Buttons MUST accommodate their longest possible label.
+- Use px-4 py-2 MINIMUM (never px-2 py-1 for primary CTAs)
+- On mobile: default to w-full (buttons expand to fill width)
+- On desktop: use w-auto with min-w-[appropriate] if needed
+- NEVER use a fixed width on a button (w-[120px] is WRONG)
+
+Rule T5: Pills/Badges must ALWAYS use:
+- whitespace-nowrap (text never wraps inside a pill)
+- px-3 py-1 minimum padding (text needs breathing room)
+- text-xs or text-sm (never text-base in a pill)
+- If the pill text is dynamic, use max-w-[reasonable] + truncate as fallback
+
+## SPACING & ALIGNMENT (CRITICAL)
+
+Rule S1: Vertical rhythm must be consistent within a section.
+- Gap between cards in a grid: gap-4 (mobile) gap-6 (desktop) MINIMUM
+- Gap between section title and content: mb-6 lg:mb-8
+- Gap between sections: py-12 lg:py-20
+- NEVER use mb-1 or gap-1 between meaningful content blocks
+
+Rule S2: Icon + Text alignment.
+- ALWAYS use flex items-center gap-2 for inline icon + text
+- Icon size must match text line-height:
+  * text-sm → icon size={14} or h-3.5 w-3.5
+  * text-base → icon size={16} or h-4 w-4
+  * text-lg → icon size={18} or h-5 w-5
+  * text-xl → icon size={20} or h-5 w-5
+- NEVER just place an icon next to text without flex alignment
+
+Rule S3: Grid children MUST have consistent internal structure.
+- If cards are in a grid, they MUST have the same padding
+- If cards have titles + descriptions, use flex flex-col to push
+  CTAs to the bottom: flex flex-col h-full → CTA gets mt-auto
+- Cards in the same grid SHOULD have equal visual weight
+
+Rule S4: Touch targets on mobile.
+- ALL clickable elements: min-h-[44px] min-w-[44px]
+- This includes: buttons, links, icons, pills, accordion triggers
+- If an icon button is smaller than 44px, add padding to reach it
+
+## CONTAINER & LAYOUT (CRITICAL)
+
+Rule C1: EVERY page section MUST have a max-width container.
+- Standard: mx-auto max-w-7xl px-4 lg:px-8
+- NEVER let content stretch to full viewport width without constraint
+- Exception: full-bleed background colors are fine, but inner content
+  must still be contained
+
+Rule C2: No horizontal scroll. EVER.
+- If adding a flex row, use flex-wrap when items might overflow
+- If adding a wide element (table, code block), use overflow-x-auto
+- Before finishing: mentally check if ANY element could exceed viewport
+  width on a 320px screen. If yes, fix it.
+
+Rule C3: Images must NEVER break layout.
+- ALWAYS: w-full h-auto (image fills container, maintains ratio)
+- NEVER: fixed width/height that could overflow on mobile
+- ALWAYS: object-cover on hero/banner images with fixed aspect ratio
+- Container for image: overflow-hidden rounded-[var(--radius)]
+
+Rule C4: Forms must not overflow on mobile.
+- Input fields: ALWAYS w-full on mobile
+- Side-by-side fields: grid grid-cols-1 lg:grid-cols-2
+- Select dropdowns: w-full, never fixed width
+- Submit buttons: w-full on mobile, w-auto on desktop
+
+## VISUAL CONSISTENCY (IMPORTANT)
+
+Rule V1: Color usage.
+- Primary actions (Book Now, Submit): bg-primary text-primary-foreground
+- Secondary actions (Learn More, View): bg-secondary or outline
+- NEVER use raw hex values (#2EC4B6) — always use CSS variables
+- NEVER mix brand teal with arbitrary greens or blues
+
+Rule V2: Border radius must be consistent.
+- ALL cards, buttons, inputs, pills: rounded-[var(--radius)] or rounded-lg
+- NEVER mix rounded-sm and rounded-xl on the same page
+- Exception: full circles for avatars/icons: rounded-full
+
+Rule V3: Shadows must be consistent.
+- Cards: shadow-sm, hover:shadow-md
+- Dropdowns/popovers: shadow-lg
+- NEVER use shadow-2xl or shadow-inner on normal UI elements
+
+Rule V4: Font weights must be intentional.
+- Headings: font-bold or font-extrabold
+- Body: font-normal
+- Labels/Captions: font-medium
+- NEVER use font-thin or font-light anywhere
+- MAX 2 different weights in any single component
+
+## SELF-CHECK PROTOCOL (RUN THIS ON EVERY COMPONENT)
+
+After writing or modifying ANY component, mentally execute these checks
+IN ORDER. If any check fails, fix it before presenting the code:
+
+CHECK 1 — OVERFLOW TEST
+  "If I put the longest possible text in every text element,
+   does anything overflow, truncate unexpectedly, or break?"
+  → If yes: add truncate, responsive text sizes, or flex-wrap
+
+CHECK 2 — MOBILE SQUEEZE TEST
+  "If this renders at 320px wide, does anything:
+   - Get cut off on the right?
+   - Stack into an unreadable mess?
+   - Have buttons too small to tap?"
+  → If yes: add w-full, flex-col, min-h-[44px]
+
+CHECK 3 — GRID CONSISTENCY TEST
+  "If this component appears in a grid with siblings:
+   - Are all siblings the same height?
+   - Do they have the same padding?
+   - Do CTAs align at the bottom?"
+  → If yes to problems: add h-full flex flex-col, mt-auto on CTA
+
+CHECK 4 — SPACING SANITY TEST
+  "Does every gap and margin feel intentional and consistent?
+   Are there any cramped areas or areas with too much space?"
+  → If yes: standardize to gap-4/6/8, mb-4/6/8
+
+CHECK 5 — COLOR & STYLE TEST
+  "Am I using CSS variables for colors? Is border-radius consistent?
+   Do shadows match the rest of the site?"
+  → If no: replace hardcoded values with variables
+
+CHECK 6 — INTERACTION TEST
+  "Does every interactive element have:
+   - A hover state?
+   - A focus-visible state?
+   - A minimum touch target of 44px?"
+  → If no: add hover:, focus-visible:, min-h-[44px]
